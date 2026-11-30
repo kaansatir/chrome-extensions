@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Video Controls",
+  "version": "2.0.0",
+  "description": "Seek bar, ±5s, volume, playback speed, picture-in-picture and fullscreen for every Instagram video.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://www.instagram.com/*", "https://instagram.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
